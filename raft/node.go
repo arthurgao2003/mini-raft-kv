@@ -91,52 +91,21 @@ func (n *Node) Snapshot() State {
 // StartElection begins a new term and records the candidate's vote for itself.
 // Vote RPCs and election results are intentionally left for Day 2.
 func (n *Node) StartElection() State {
-	n.mu.Lock()
-	defer n.mu.Unlock()
-
-	n.currentTerm++
-	n.role = Candidate
-	n.votedFor = n.id
-	n.leaderID = ""
-
-	return n.stateLocked()
+	// TODO(student): implement the Day 1 candidate transition.
+	return n.Snapshot()
 }
 
 // BecomeFollower moves the node to a newer term or recognizes a leader in the
 // current term. A stale term is ignored.
 func (n *Node) BecomeFollower(term uint64, leaderID NodeID) State {
-	n.mu.Lock()
-	defer n.mu.Unlock()
-
-	if term < n.currentTerm {
-		return n.stateLocked()
-	}
-	if term > n.currentTerm {
-		n.currentTerm = term
-		n.votedFor = ""
-	}
-
-	n.role = Follower
-	n.leaderID = leaderID
-	return n.stateLocked()
+	// TODO(student): implement the Day 1 follower transition.
+	return n.Snapshot()
 }
 
 // BecomeLeader completes an election won by this candidate.
 func (n *Node) BecomeLeader() (State, error) {
-	n.mu.Lock()
-	defer n.mu.Unlock()
-
-	if n.role != Candidate {
-		return n.stateLocked(), fmt.Errorf(
-			"%w: %s cannot become leader",
-			ErrInvalidTransition,
-			n.role,
-		)
-	}
-
-	n.role = Leader
-	n.leaderID = n.id
-	return n.stateLocked(), nil
+	// TODO(student): implement the Day 1 leader transition.
+	return n.Snapshot(), nil
 }
 
 func (n *Node) stateLocked() State {
